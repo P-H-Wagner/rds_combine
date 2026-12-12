@@ -79,9 +79,9 @@ for file in $path; do
 
   #temp
   if [[ $bin_number == "ch0" ]]; then
-  #if [[ $bin_number == "ch0" || $bin_number == "ch3" ]]; then
-  #if [[ $bin_number == "ch0" || $bin_number == "ch2" || $bin_number == "ch3" || $bin_number == "ch6" ]]; then
-  #if [[ $bin_number == "ch0" || $bin_number == "ch13" ]]; then
+  #if [[ $bin_number == "ch0" || $bin_number == "ch4" || $bin_number == "ch5" ]]; then
+  #if [[ $bin_number == "ch0" || $bin_number == "ch9" || $bin_number == "ch12" || $bin_number == "ch15" ]]; then
+  #if [[ $bin_number == "ch0" || $bin_number == "ch5" ]]; then
   #if [[ $bin_number == "ch2" || $bin_number == "ch4" || $bin_number == "ch0" || $bin_number == "ch1" || $bin_number == "ch8" || $bin_number == "ch12" || $bin_number == "ch10" || $bin_number == "ch15" ]]; then
   #if [[ $bin_number == "ch5" || $bin_number == "ch6" || $bin_number == "ch7" || $bin_number == "ch8" || $bin_number == "ch9" || $bin_number == "ch10" ]]; then
     continue
@@ -96,7 +96,7 @@ for file in $path; do
   #compare with R(D)
   #map_rds+="--PO map=$bin_number/dsTau:rDs[0.3,-1,3] "
   #map_rdsstar+="--PO map=$bin_number/dsStarTau:rDsStar[0.252,-1,3] "
-
+  #cat $file
 done
 
 command_line+=" >> $dest"
@@ -107,7 +107,7 @@ eval $command_line
 #echo $map_rds
 #echo $map_rdsstar
 #echo $dest
-#cat  $dest
+cat  $dest
 
 
 #####################
@@ -119,6 +119,7 @@ eval $command_line
 
 #add systematics
 bin_by_bin_stat="* autoMCStats 0"
+#bin_by_bin_stat="* autoMCStats 10"
 echo -e "\n${bin_by_bin_stat}" >> $dest
 
 #echo -e "\nch0 autoMCStats 0" >> $dest

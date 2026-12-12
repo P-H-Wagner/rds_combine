@@ -50,6 +50,44 @@ print(cmd)
 os.system(cmd)
 print(" ====> NUISANCE LIST + PARAMETERS extracted")
 
+with open(f"{args.datetime}/parameters_{args.datetime}.json","r") as f:
+  paras = json.load(f)
+
+paras_str = ""
+combYields = ""
+combSys = ""
+hbYields = ""
+dsMuYields = ""
+dsStarMuYields = ""
+
+for param in paras:
+
+  #exclude POIs
+  if param == "rDs" or param=="rDsStar": continue
+
+  #all nuisances
+  paras_str += param + ","
+
+  #comb
+  if "combYield" in param: combYields += param + ","
+  if "combSys"   in param: combSys    += param +","
+  if "hbYield"   in param: hbYields    += param +","
+  if "dsMuYield"   in param: dsMuYields    += param +","
+  if "dsStarMuYield"   in param: dsStarMuYields    += param +","
+
+
+paras_str = paras_str[:-1]
+combYields= combYields[:-1]
+combSys = combSys[:-1]
+hbYields = hbYields[:-1]
+dsMuYields= dsMuYields[:-1]
+dsStarMuYields= dsStarMuYields[:-1]
+print(paras_str) 
+print(combSys) 
+print(combYields) 
+print(hbYields) 
+print(dsMuYields) 
+print(dsStarMuYields) 
 
 if args.impacts:
 
@@ -71,9 +109,6 @@ if args.impacts:
   print(" ====> INITIAL FITS done")
   
   # fit along every nuisance
-  
-  with open(f"{args.datetime}/parameters_{args.datetime}.json","r") as f:
-    paras = json.load(f)
   
   os.system("mkdir -p ./{args.datetime}/impacts/")
   for param in paras:
@@ -98,7 +133,7 @@ if args.scans:
   #print(" ====> LIKELIHOOD SCAN done")
   
   cmd  = f"sbatch -p short -o ./{args.datetime}/scan_log.txt -e ./{args.datetime}/scan_err.txt --job-name=SCAN_{args.datetime} "
-  cmd += f"scan_likelihoods.sh {args.datetime} asimov {rDsInit} {rDsStarInit} "
+  cmd += f"scan_likelihoods.sh {args.datetime} asimov {rDsInit} {rDsStarInit} {paras_str} {combYields} {combSys} {hbYields} {dsMuYields} {dsStarMuYields}"
   print(cmd)
   os.system(cmd)
   print(" ====> LIKELIHOOD SCAN done")
