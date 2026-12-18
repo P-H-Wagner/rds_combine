@@ -101,8 +101,8 @@ if args.impacts:
   cmd += f"--command-to-run "
   cmd += f"'cmsenv " 
   cmd += f" && cd {path}/{args.datetime}"
-  cmd += f" && combineTool.py -M Impacts -d ./my_workspace_binned_{args.datetime}.root -m 125 -n .impacts_rDs_{args.datetime}     --redefineSignalPOIs rDs     --setParameters rDsStar=${rDsStarInit} --floatParameters rDsStar --cminDefaultMinimizerStrategy 0 -t -1 --doInitialFit " # for rDs
-  cmd += f" && combineTool.py -M Impacts -d ./my_workspace_binned_{args.datetime}.root -m 125 -n .impacts_rDsStar_{args.datetime} --redefineSignalPOIs rDsStar --setParameters rDs=${rDsInit}         --floatParameters rDs     --cminDefaultMinimizerStrategy 0 -t -1 --doInitialFit " # for rDsStar
+  cmd += f" && combineTool.py -M Impacts -d ./my_workspace_binned_{args.datetime}.root -m 125 -n .impacts_rDs_{args.datetime}     --redefineSignalPOIs rDs     --setParameters rDsStar={rDsStarInit} --floatParameters rDsStar --cminDefaultMinimizerStrategy 0 -t -1 --doInitialFit " # for rDs
+  cmd += f" && combineTool.py -M Impacts -d ./my_workspace_binned_{args.datetime}.root -m 125 -n .impacts_rDsStar_{args.datetime} --redefineSignalPOIs rDsStar --setParameters rDs={rDsInit}         --floatParameters rDs     --cminDefaultMinimizerStrategy 0 -t -1 --doInitialFit " # for rDsStar
   cmd += f" && cd {path}/{args.datetime}_blind"
   cmd += f" && combineTool.py -M Impacts -d ./my_workspace_binned_{args.datetime}_blind.root -m 125 -n .impacts_data_{args.datetime}    --cminDefaultMinimizerStrategy 0 -P rDs -P rDsStar --doInitialFit '" # data
   os.system(cmd)
@@ -144,7 +144,7 @@ if args.gof:
   # GOODNESS OF FIT #
   ###################
   cmd  = f"sbatch -p short -o ./{args.datetime}/gof_log.txt -e ./{args.datetime}/gof_err.txt --job-name=GOF_{args.datetime} "
-  cmd += f"gof.sh {args.datetime} {rDsInit} {rDsStarInit} "
+  cmd += f"gof.sh {args.datetime} data {rDsInit} {rDsStarInit} "
   print(cmd)
   os.system(cmd)
   print(" ====> GOF done")

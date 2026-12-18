@@ -56,7 +56,7 @@ if [[ $fittype == "asimov" ]]; then
   #### run 1D fit for rDs with rDsStar float #
   ############################################
   ###
-  combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 300 --saveInactivePOI 1 -P rDs --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit -n _1D_scan_rDs_float_all_$datetime  
+  combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 100 --saveInactivePOI 1 -P rDs --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit -n _1D_scan_rDs_float_all_$datetime  
   plot1DScan.py higgsCombine_1D_scan_rDs_float_all_${datetime}.MultiDimFit.mH120.root --POI rDs -o 1D_scan_rDs_float_all_$datetime  --main-label "Asimov" --main-color=4 \
 
   #############################################################
@@ -88,7 +88,7 @@ if [[ $fittype == "asimov" ]]; then
   #### run 1D fit for rDsStar with rDs float #
   ############################################
   ###
-  combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 300 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit -n _1D_scan_rDsStar_float_all_$datetime 
+  combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 100 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit -n _1D_scan_rDsStar_float_all_$datetime 
   plot1DScan.py higgsCombine_1D_scan_rDsStar_float_all_${datetime}.MultiDimFit.mH120.root --POI rDsStar -o 1D_scan_rDsStar_float_all_$datetime  --main-label "Asimov" --main-color=4 \
 
   #############################################################
@@ -104,9 +104,9 @@ if [[ $fittype == "asimov" ]]; then
   ### run 1D fit for rDsStar with rDs float and all   fixed #
   ###########################################################
   ###
-  ##combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 300 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit --freezeParameters $all --freezeNuisanceGroups autoMCStats  -n _1D_scan_rDsStar_freeze_all_$datetime
-  #echo "combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 300 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit --freezeParameters $paras -n _1D_scan_rDsStar_freeze_all_$datetime"
-  combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 300 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit --freezeParameters $paras -n _1D_scan_rDsStar_freeze_all_$datetime
+  #combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 300 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit --freezeParameters $all --freezeNuisanceGroups autoMCStats  -n _1D_scan_rDsStar_freeze_all_$datetime
+  echo "combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 300 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit --freezeParameters $paras -n _1D_scan_rDsStar_freeze_all_$datetime"
+  combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 100 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1  --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit --freezeParameters $paras -n _1D_scan_rDsStar_freeze_all_$datetime
   plot1DScan.py higgsCombine_1D_scan_rDsStar_freeze_all_${datetime}.MultiDimFit.mH120.root --POI rDsStar -o 1D_scan_rDsStar_freeze_all_$datetime  --main-label "Stat. only" \
 
   #echo "combine -M MultiDimFit ./my_workspace_binned_${datetime}.root --algo grid --points 300 --saveInactivePOI 1 -P rDsStar --floatOtherPOIs 1 -t -1 -v 1 --setParameters rDs=$rDsInit,rDsStar=$rDsStarInit --freezeParameters ${combYields} -n _1D_scan_rDsStar_freeze_combYields_$datetime"
